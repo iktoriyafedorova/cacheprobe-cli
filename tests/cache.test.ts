@@ -38,6 +38,11 @@ test('summarizes cache validators and age', () => {
   assert.equal(info.age, 12);
 });
 
+test('handles responses without cache metadata', () => {
+  const info = summarizeHeaders(new Headers());
+  assert.deepEqual(info, {});
+});
+
 test('ignores blank lines and comments in URL lists', () => {
   const urls = readUrlList('# inventory\n\nhttps://www.iana.org/\nhttps://www.rfc-editor.org/rfc/rfc9111.html\n');
   assert.deepEqual(urls, [
